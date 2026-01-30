@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CantinaPRO - Gestão Integrada</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">CANTINA<b>PRO</b></span>
+            </div>
+            <nav class="menu">
+                <button onclick="switchTab('vendas')" class="nav-item active">🛒 Vendas</button>
+                <button onclick="switchTab('insumos')" class="nav-item">📦 Insumos</button>
+                <button onclick="switchTab('financeiro')" class="nav-item">💰 Financeiro</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section id="tab-vendas" class="tab-pane active animate-in">
+                <div class="section-title">
+                    <h1>Ponto de Venda</h1>
+                </div>
+
+                <div class="grid-layout">
+                    <div class="card">
+                        <h2>1. Montar Pedido</h2>
+                        <div class="form-group">
+                            <label>Produto</label>
+                            <select id="select-produto" class="input-field"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantidade</label>
+                            <input type="number" id="venda-qtd" value="1" min="1" class="input-field">
+                        </div>
+                        <button onclick="adicionarAoCarrinho()" class="btn-primary">Adicionar +</button>
+
+                        <div class="cart-preview">
+                            <table id="tabela-carrinho">
+                                <thead><tr><th>Item</th><th>Qtd</th><th>Total</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>2. Fechamento</h2>
+                        <div class="checkout-box">
+                            <div class="total-display">Total: <span id="total-carrinho">R$ 0,00</span></div>
+                            <input type="number" id="valor-pago" placeholder="Dinheiro Recebido" class="input-field success-border">
+                            <button onclick="finalizarPedido()" class="btn-success">Finalizar e Gerar Nota</button>
+                        </div>
+                        
+                        <div id="nota-fiscal" class="receipt-paper">
+                            <p class="empty-msg">Nenhuma venda realizada.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-insumos" class="tab-pane animate-in">
+                <div class="section-title"><h1>Gestão de Insumos (Materiais Base)</h1></div>
+                <div class="grid-layout">
+                    <div class="card">
+                        <h2>Entrada de Estoque</h2>
+                        <div class="form-group">
+                            <label>Material Base</label>
+                            <select id="select-insumo-estoque" class="input-field"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantidade (Kg)</label>
+                            <input type="number" id="insumo-qtd" step="0.001" class="input-field">
+                        </div>
+                        <div class="form-group">
+                            <label>Custo Nota (R$)</label>
+                            <input type="number" id="insumo-custo" step="0.01" class="input-field">
+                        </div>
+                        <button onclick="atualizarEstoque()" class="btn-primary">Atualizar Saldo</button>
+                    </div>
+
+                    <div class="card">
+                        <h2>Saldos Atuais</h2>
+                        <div class="table-responsive">
+                            <table id="tabela-estoque-insumos">
+                                <thead><tr><th>Insumo</th><th>Saldo</th><th>Custo/kg</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-financeiro" class="tab-pane animate-in">
+                <div class="section-title"><h1>Indicadores Financeiros</h1></div>
+                <div class="stats-grid">
+                    <div class="stat-box blue"><span>Receita</span><h3 id="fin-receita">R$ 0,00</h3></div>
+                    <div class="stat-box gray"><span>Custos</span><h3 id="fin-custos">R$ 0,00</h3></div>
+                    <div class="stat-box orange"><span>Impostos</span><h3 id="fin-impostos">R$ 0,00</h3></div>
+                    <div class="stat-box green"><span>Lucro Real</span><h3 id="fin-lucro">R$ 0,00</h3></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
